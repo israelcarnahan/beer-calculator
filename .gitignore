@@ -8,6 +8,10 @@ dist/
 build/
 out/
 coverage/
+.gradle/
+.cxx/
+captures/
+externalNativeBuild/
 
 # Vite / tooling caches
 .vite/
@@ -36,6 +40,7 @@ Desktop.ini
 # IDE
 .vscode/
 .idea/
+*.iml
 *.swp
 
 # Local notes / exports
