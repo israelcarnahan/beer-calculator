@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Beer Converter Demo</title>
+<div style="font:16px system-ui;max-width:760px;margin:32px auto;border:1px solid #ddd;border-radius:10px;padding:20px">
+<h2>🍺 Beer Conversion</h2>
+<p>value = amount × (L/source ÷ L/target) × period multiplier</p>
+<label>Period <select id=period></select></label>
+<label>Amount <input id=amount type=number step=any value=10></label>
+<label>Source <select id=source></select></label>
+<label>Target <select id=target></select></label>
+<div style="font-size:28px;font-weight:700;margin-top:16px">Result: <span id=result>–</span></div>
+<h3>Quick Conversions</h3><table style="width:100%;border-collapse:collapse"><thead><tr><th>Target Unit</th><th>Value</th></tr></thead><tbody id=quick></tbody></table>
+</div>
+<script type=module>
+import { DEFAULT_CONSTANTS, COMMON_TARGETS, convert, quickConversions } from '../src/beerConverter.mjs';
+const PERIODS=["Standard (no yearly scaling)","Per Week -> Year","Per Month -> Year"]; const $=s=>document.querySelector(s);
+const period=$("#period"), amount=$("#amount"), source=$("#source"), target=$("#target"), result=$("#result"), quick=$("#quick");
+PERIODS.forEach(p=>period.append(new Option(p,p))); Object.keys(DEFAULT_CONSTANTS).forEach(u=>{source.append(new Option(u,u)); target.append(new Option(u,u));});
+source.value="50L Keg"; target.value="Brewers Barrel (BB)";
+const fmt=v=>!isFinite(v)?"–":Number(v).toLocaleString(undefined,{maximumFractionDigits:3});
+function recalc(){const a=parseFloat(amount.value), p=period.value, s=source.value, t=target.value;
+  result.textContent=fmt(convert(a,s,t,{period:p})); quick.innerHTML="";
+  quickConversions(a,s,p,COMMON_TARGETS).forEach(r=>{const tr=document.createElement("tr"); tr.innerHTML=`<td>${r.targetUnit}</td><td>${fmt(r.value)}</td>`; quick.appendChild(tr);});
+}
+[period,amount,source,target].forEach(el=>el.addEventListener("input",recalc)); recalc();
+</script>

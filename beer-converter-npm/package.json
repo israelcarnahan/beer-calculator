@@ -1,0 +1,16 @@
+{
+  "name": "@pulsr/beer-converter",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Any-to-any beer unit converter with period scaling.",
+  "main": "src/beerConverter.mjs",
+  "exports": {
+    ".": "./src/beerConverter.mjs"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node tests/run_tests.js"
+  }
+}
